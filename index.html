@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday My Love 💖</title>
+
+<style>
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Comic Sans MS', cursive, sans-serif;
+}
+
+body {
+  background: linear-gradient(180deg, #ffd6e8, #fff);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* MAIN CONTAINER */
+.container {
+  width: 100%;
+  max-width: 400px;
+  padding: 20px;
+  text-align: center;
+}
+
+/* GIFT BOX */
+.gift-box {
+  width: 220px;
+  height: 200px;
+  background: #ff5fa2;
+  margin: 40px auto;
+  border-radius: 12px;
+  position: relative;
+  cursor: pointer;
+  animation: bounce 2s infinite;
+}
+
+.gift-box::before {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 40px;
+  background: #ff2f84;
+  top: -30px;
+  border-radius: 12px;
+}
+
+.ribbon {
+  position: absolute;
+  width: 30px;
+  height: 200px;
+  background: #fff;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.ribbon::after {
+  content: "";
+  position: absolute;
+  width: 220px;
+  height: 30px;
+  background: #fff;
+  top: 85px;
+  left: -95px;
+}
+
+@keyframes bounce {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+/* CONTENT */
+.hidden {
+  display: none;
+}
+
+.card {
+  background: #fff;
+  border-radius: 20px;
+  padding: 25px;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+  animation: fadeIn 1s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+h1 {
+  color: #ff2f84;
+  font-size: 26px;
+  margin-bottom: 10px;
+}
+
+p {
+  color: #555;
+  font-size: 16px;
+  margin-bottom: 15px;
+}
+
+/* BUTTONS */
+button {
+  background: #ff5fa2;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 25px;
+  font-size: 16px;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+button:hover {
+  background: #ff2f84;
+}
+
+/* QUESTIONS */
+.question {
+  font-size: 18px;
+  margin-bottom: 15px;
+  color: #ff2f84;
+}
+
+.answer {
+  display: block;
+  margin: 8px 0;
+  padding: 10px;
+  background: #ffe4f0;
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+.answer:hover {
+  background: #ffb6d6;
+}
+
+/* FINAL MESSAGE */
+.heart {
+  font-size: 40px;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <!-- GIFT -->
+  <div class="gift-box" id="gift" onclick="openGift()">
+    <div class="ribbon"></div>
+  </div>
+
+  <!-- MESSAGE CARD -->
+  <div class="card hidden" id="messageCard">
+    <h1>Happy Birthday My Love 🎉</h1>
+    <p>
+      Today is special because <span style=font-weight:800; >YOU</span> were born 💕  
+      You make my life brighter, warmer, and happier every single day.
+    </p>
+    <button onclick="startQuiz()">Open Your Surprise 💝</button>
+  </div>
+
+  <!-- QUIZ -->
+  <div class="card hidden" id="quizCard">
+    <div class="question" id="question"></div>
+    <div id="answers"></div>
+  </div>
+
+  <!-- FINAL -->
+  <div class="card hidden" id="finalCard">
+    <div class="heart">❤️</div>
+    <h1>I Love You Forever</h1>
+    <p>
+      You are my favorite person,  
+      my safe place,  
+      my happiness 💖  
+      Happy Birthday, my love 🎂
+    </p>
+  </div>
+
+</div>
+
+<script>
+const questions = [
+  {
+    q: "Who loves you the most? 💕",
+    a: ["Me 😘", "Me again 😍", "Still me ❤️"],
+    correct: 0
+  },
+  {
+    q: "What are you to me? 💖",
+    a: ["My Love", "My Happiness", "Everything"],
+    correct: 2
+  },
+  {
+    q: "Will you stay with me forever? 💍",
+    a: ["Yes 💕", "Of course 😘", "Always ❤️"],
+    correct: 1
+  }
+];
+
+let current = 0;
+
+function openGift() {
+  document.getElementById("gift").style.display = "none";
+  document.getElementById("messageCard").classList.remove("hidden");
+}
+
+function startQuiz() {
+  document.getElementById("messageCard").classList.add("hidden");
+  document.getElementById("quizCard").classList.remove("hidden");
+  loadQuestion();
+}
+
+function loadQuestion() {
+  const q = questions[current];
+  document.getElementById("question").innerText = q.q;
+  const answersDiv = document.getElementById("answers");
+  answersDiv.innerHTML = "";
+
+  q.a.forEach((text, index) => {
+    const div = document.createElement("div");
+    div.className = "answer";
+    div.innerText = text;
+    div.onclick = () => nextQuestion();
+    answersDiv.appendChild(div);
+  });
+}
+
+function nextQuestion() {
+  current++;
+  if (current < questions.length) {
+    loadQuestion();
+  } else {
+    document.getElementById("quizCard").classList.add("hidden");
+    document.getElementById("finalCard").classList.remove("hidden");
+  }
+}
+</script>
+
+</body>
+</html>
